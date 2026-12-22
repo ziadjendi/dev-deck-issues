@@ -1,0 +1,23 @@
+name: Something went wrong
+description: A wrong or missing answer, a tool that fails, or a server that does not start.
+labels: [bug]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [check_document, compare_json, read_table, find_usages, tidy_imports, format_queries, export_document, Setup or start, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: The answer of the tool and a small example help most. Please change private names first.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Agent, system, Node.js and Dev Deck versions
+      placeholder: "Claude Code 2.x, macOS, Node.js 22, Dev Deck 0.1.0"
