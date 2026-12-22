@@ -6,7 +6,7 @@ Exact answers for AI coding agents. Agents such as Claude Code, Codex and Cursor
 
 It runs on your computer. No account, no telemetry, and your files are not sent anywhere by it.
 
-> **Coming soon.** The package `dev-deck-mcp` is not on npm yet, so the commands below do not work before the first release.
+[![npm](https://img.shields.io/npm/v/dev-deck-mcp)](https://www.npmjs.com/package/dev-deck-mcp)
 
 This repository is the home of Dev Deck: report problems, suggest ideas and ask questions here.
 The source code is not public at the moment.
