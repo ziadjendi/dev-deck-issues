@@ -100,7 +100,7 @@ npx dev-deck-mcp setup kotlin
 
 ## Good to know
 
-- Tested on macOS with Claude Code. Codex, Cursor, Linux and Windows should work, but have not been tested yet.
+- Tested on macOS, Linux and Windows. Used with Claude Code on macOS; Codex and Cursor have not been tested yet. Kotlin usages have been tested on macOS only.
 - `find_usages` helps most when several things share a name. For a unique name a text search is as good.
 - Java usages are not included.
 - PDFs and diagrams need one of the browsers above. HTML works without one.
