@@ -20,4 +20,4 @@ body:
     id: versions
     attributes:
       label: Agent, system, Node.js and Dev Deck versions
-      placeholder: "Claude Code 2.x, macOS, Node.js 22, Dev Deck 0.2.1"
+      placeholder: "Claude Code 2.x, macOS, Node.js 22, Dev Deck 0.2.2"

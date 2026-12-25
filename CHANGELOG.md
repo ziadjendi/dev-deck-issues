@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-12-25)
+
+- New: `dev-deck-mcp log` shows which agent asked what, and when. `log --follow` shows new calls as they come, and `log cursor` only those of one agent. It also shows an agent that connected and never asked, and tools that a program ran as a command.
+- It reads the training data, so it needs `train on`, and works only for a person at a terminal. For this, training mode now also keeps the time when an agent connects, and the name of a tool that a program runs as a command. Neither goes into an exported file.
+
 ## 0.2.1 (2026-12-25)
 
 Free beta. Dev Deck is now one program in Rust, and shows the agent one tool instead of seven: the agent asks in plain words, and Dev Deck picks what answers it. The commands of 0.1.0 work as before.

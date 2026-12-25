@@ -87,6 +87,7 @@ npx dev-deck-mcp setup kotlin
 - Only `run-checks` starts programs of your project, and only after you ran `npx dev-deck-mcp checks on` in it. An agent cannot answer that question.
 - Everything else only reads. All tools use only files inside the project folder, also when a link points out of it. `library-api` also reads the libraries of npm, Gradle and Maven on your computer.
 - Notes and training data are kept in `~/.dev-deck`. Training is off unless you switch it on.
+- With training on, `npx dev-deck-mcp log` shows which agent asked what, and when. `log --follow` shows it live.
 
 ## Settings
 
