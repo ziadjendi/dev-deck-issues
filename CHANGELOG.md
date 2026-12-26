@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 (2026-12-27)
+
+- Dev Deck no longer gives an answer to a question that it cannot answer. A question about two branches, or about which tables a delete reaches, now gets "No tool for this". Questions about the changes of your branch and the map of a project are answered as before, and the answer ends with the words of the question that were not used, and with a branch that was not looked at.
+- Markdown files (`.md`, `.markdown`, `.mdown`) are no longer read as tables. Dev Deck says so clearly. CSV, TSV and Excel work as before.
+- The preview of an edit in many files, or of a new name everywhere, leaves out media and binary files over 4 MB. Large text files are named in one line at the end.
+
 ## 0.2.2 (2026-12-25)
 
 - New: `dev-deck-mcp log` shows which agent asked what, and when. `log --follow` shows new calls as they come, and `log cursor` only those of one agent. It also shows an agent that connected and never asked, and tools that a program ran as a command.
