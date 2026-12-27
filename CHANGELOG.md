@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.2 (2026-12-28)
+
+Eight new tools, Markdown table support, updated documentation, and automated npm Trusted Publishing:
+
+- **`compare_branches`:** compares two Git branches or worktrees for overlapping files, changed symbols, and likely merge conflicts without changing the working tree.
+- **`env_map`:** maps environment variables across `.env*`, application code, Docker, Compose, and CI configs, reporting missing, unused, and drifting keys without printing any secret values.
+- **`dead_code`:** finds unreferenced declarations in Kotlin and TypeScript/JavaScript, separating provably unused symbols from framework/DI entry points.
+- **`route_map`:** maps server HTTP routes (Spring, Express, Fastify, Hono, Koa, NestJS, Next.js) against client calls (Fetch, Axios, ky, API wrappers) and flags mismatches and uncalled endpoints.
+- **`db_relations`:** maps Prisma and SQL table schemas, foreign keys, delete cascades, and dependency cycles.
+- **Markdown tables & `check_links`:** `read_table` (behind `query_data`) now parses GFM Markdown pipe tables with `--table <N|heading>`, filtering, sorting, grouping, and sums; `check_links` checks relative links and same-file or cross-file heading anchors.
+- **`compare_translations`:** compares JSON and TypeScript/JavaScript locale files for missing keys, plural forms, placeholder mismatches (ICU, printf, interpolation), and unused or test-only keys.
+- **`terraform_map`:** reads `.tf` and `.tf.json` files directly (no `terraform` binary or cloud access) for resource/module/variable inventory, dependency tracing, unused variables, and semantic environment diffs with strict `.tfvars`, sensitive-value, and URL secret redaction.
+- **Documentation & packaging:** updated README and 37 npm keywords covering all 31 tools; all six packages publish directly to `latest` with top-level README verification on npmjs.com.
+
 ## 0.2.3 (2026-12-27)
 
 - Dev Deck no longer gives an answer to a question that it cannot answer. A question about two branches, or about which tables a delete reaches, now gets "No tool for this". Questions about the changes of your branch and the map of a project are answered as before, and the answer ends with the words of the question that were not used, and with a branch that was not looked at.
