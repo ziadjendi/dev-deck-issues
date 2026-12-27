@@ -38,13 +38,14 @@ The agent sees one tool, `dev_deck`, and asks in plain words. Changes go through
 
 | Work | Questions |
 | --- | --- |
-| Understand | What is this project, and which routes and tables does it have? Where is `OrderStore`, and what does it look like? What does the installed library offer? |
-| Before a change | Who uses this? What breaks if it changes, and which tests reach it? Why is this line as it is? |
+| Understand | What is this project, and which routes and tables does it have? Where is `OrderStore`, and what does it look like? What does the installed library offer? Which client calls which HTTP route, and which calls and routes do not match? What does deleting a row of `Customer` do to other tables? Which Terraform resources, modules and variables are there, and what refers to what? |
+| Before a change | Who uses this? What breaks if it changes, and which tests reach it? Why is this line as it is? What do `main` and `feature` both change, and would a merge conflict? Which exports, files and npm packages does nothing use? |
 | Change | Rename it everywhere. The same edit in forty files. Replace this function. Sort the imports, format the queries |
 | After a change | Are there errors? Do the tests pass? What did this branch change? |
 | Failures | What is in this long log? Where does this stack trace lead? |
-| Data | Sum the price by city in this Excel file. What really differs between these two JSON files? Does this JSON fit the GraphQL type `Order`? |
-| Documents | Turn this Markdown report into a designed HTML or PDF file |
+| Data | Sum the price by city in this Excel file or in a table of a Markdown file. What really differs between these two JSON files? Does this JSON fit the GraphQL type `Order`? |
+| Configuration | Which environment variables does the code read, and which are missing from `.env.example`? Which translation keys are missing in a locale, or have different placeholders? |
+| Documents | Turn this Markdown report into a designed HTML or PDF file. Which links and heading anchors in the Markdown docs are broken? |
 | Next session | Keep this as a note. What did earlier sessions note? A short guide for debugging, refactoring, test first, review, finishing |
 
 An example, before a change of `Fare.price`:
@@ -65,8 +66,14 @@ Every tool is a command too:
 npx dev-deck-mcp trace-code OrderStore.save
 npx dev-deck-mcp digest-log logs/app.log
 npx dev-deck-mcp read-table sales.xlsx --where "price >= 10" --summarize price
+npx dev-deck-mcp read-table docs/report.md --table 1
+npx dev-deck-mcp compare-branches main feature
+npx dev-deck-mcp route-map "GET /orders/:id"
+npx dev-deck-mcp terraform-map --compare envs/staging --compare envs/production
 npx dev-deck-mcp --help
 ```
+
+The commands, as the agent reaches them: `project-map`, `find-code`, `find-usages`, `trace-code`, `change-brief`, `compare-branches`, `line-history`, `find-errors`, `library-api`, `dead-code`, `route-map`, `env-map`, `db-relations`, `terraform-map`, `edit-many`, `rename-symbol`, `tidy-imports`, `format-queries`, `run-checks`, `digest-log`, `failure-brief`, `query-data`, `read-table`, `compare-json`, `check-document`, `compare-translations`, `check-links`, `export-document`, `keep-note`, `project-notes` and `work-guide`. `npx dev-deck-mcp <command> --help` shows the options of one command.
 
 ## Kotlin
 
@@ -103,7 +110,10 @@ npx dev-deck-mcp setup kotlin
 - Languages of the code tools: Kotlin, TypeScript and JavaScript. Files of other languages can be searched and edited.
 - Built and tested on macOS, Linux and Windows. Used with Claude Code and Codex on macOS. Cursor, VS Code, Antigravity, Grok Build and ZCode can be connected, but have not been tried in daily work yet.
 - What is only possible is marked so, and each answer says what it cannot see.
-- PDFs and diagrams need Chrome, Edge, Chromium or Brave. The history needs Git. Everything else needs no other program.
+- PDFs and diagrams need Chrome, Edge, Chromium or Brave. The history needs Git, and so does comparing two branches. Everything else needs no other program.
+- Environment variables and Terraform are read by name. Real `.env` files are never read, and of `.tfvars` files only the names are shown, never the values. `terraform-map` needs no `terraform` command, no state and no cloud access.
+- `dead-code` leaves out entry points and framework code, and counts them. `route-map` reads Spring, Express, Fastify, Hono, Koa, NestJS and Next.js on the server, and fetch, axios, ky and API wrappers on the client. `db-relations` reads Prisma schemas and SQL migrations.
+- `read-table` and `query-data` read Markdown tables, by the number of the table or by words of the heading above it. `check-links` counts links to other websites, but does not check them.
 
 ## Feedback
 
