@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 (2026-12-27)
+
+- The package README and the npm search keywords are updated to cover all 0.3.0 tools and commands.
+- npm packaging now publishes from the staged package folder, so the README displays on npmjs.com.
+
 ## 0.3.0 (2026-12-27)
 
 Eight new read-only local tools and Markdown table support:
