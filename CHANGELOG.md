@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3 (2026-12-28)
+
+Clearer answers about data, safer tool choice, and cleaner training data. Still a free beta:
+
+- **`query_data` & `read_table` group and sum from the question:** "sum of crates by harbour, in file order" now gives one sum per harbour, in the order the harbours first appear in the file. New `figures` input (`count`, `sum`, `average`, `lowest`, `highest`) shows only the figures asked for, and `sort: "file"` keeps the order of the file. Words of the question that cannot be read, such as a word of the file name that is also a value in the file, are named instead of quietly giving a total of every row.
+- **`find_code` with missing folders:** when some folders given in `in` do not exist, the folders that do exist are still searched, and the answer is marked `(partial)` and names the missing ones.
+- **Tool choice follows the inputs:** when an agent passes inputs such as `find` or `show`, the tool that takes them answers. `compare_json` refuses files that are not JSON, such as images and other binary files, instead of comparing them.
+- **Training data hygiene:** with training on, runs in temporary folders and runs of agents named as tests are no longer kept by default. Answers about code keep ordinary names such as `refreshToken` or `/api/auth/reset-password` and remove only secret values.
+- **Publishing:** the npm README check reads the top-level README, and the wait for npm is longer.
+
 ## 0.3.2 (2026-12-28)
 
 Eight new tools, Markdown table support, updated documentation, and automated npm Trusted Publishing:

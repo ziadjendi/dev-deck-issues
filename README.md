@@ -43,7 +43,7 @@ The agent sees one tool, `dev_deck`, and asks in plain words. Changes go through
 | Change | Rename it everywhere. The same edit in forty files. Replace this function. Sort the imports, format the queries |
 | After a change | Are there errors? Do the tests pass? What did this branch change? |
 | Failures | What is in this long log? Where does this stack trace lead? |
-| Data | Sum the price by city in this Excel file or in a table of a Markdown file. What really differs between these two JSON files? Does this JSON fit the GraphQL type `Order`? |
+| Data | Sum the price by city in this Excel file or in a table of a Markdown file. Sum of crates by harbour, in the order of the file. What really differs between these two JSON files? Does this JSON fit the GraphQL type `Order`? |
 | Configuration | Which environment variables does the code read, and which are missing from `.env.example`? Which translation keys are missing in a locale, or have different placeholders? |
 | Documents | Turn this Markdown report into a designed HTML or PDF file. Which links and heading anchors in the Markdown docs are broken? |
 | Next session | Keep this as a note. What did earlier sessions note? A short guide for debugging, refactoring, test first, review, finishing |
@@ -66,6 +66,7 @@ Every tool is a command too:
 npx dev-deck-mcp trace-code OrderStore.save
 npx dev-deck-mcp digest-log logs/app.log
 npx dev-deck-mcp read-table sales.xlsx --where "price >= 10" --summarize price
+npx dev-deck-mcp query-data arrivals.json --by harbour --summarize crates --figures sum --sort file
 npx dev-deck-mcp read-table docs/report.md --table 1
 npx dev-deck-mcp compare-branches main feature
 npx dev-deck-mcp route-map "GET /orders/:id"
@@ -93,7 +94,7 @@ npx dev-deck-mcp setup kotlin
 - Every change of your files is shown first, and written only after the agent asks for it a second time.
 - Only `run-checks` starts programs of your project, and only after you ran `npx dev-deck-mcp checks on` in it. An agent cannot answer that question.
 - Everything else only reads. All tools use only files inside the project folder, also when a link points out of it. `library-api` also reads the libraries of npm, Gradle and Maven on your computer.
-- Notes and training data are kept in `~/.dev-deck`. Training is off unless you switch it on.
+- Notes and training data are kept in `~/.dev-deck`. Training is off unless you switch it on. It leaves out runs in temporary folders and of agents named as tests, and of secrets it keeps the names but never the values.
 - With training on, `npx dev-deck-mcp log` shows which agent asked what, and when. `log --follow` shows it live.
 
 ## Settings
@@ -113,7 +114,9 @@ npx dev-deck-mcp setup kotlin
 - PDFs and diagrams need Chrome, Edge, Chromium or Brave. The history needs Git, and so does comparing two branches. Everything else needs no other program.
 - Environment variables and Terraform are read by name. Real `.env` files are never read, and of `.tfvars` files only the names are shown, never the values. `terraform-map` needs no `terraform` command, no state and no cloud access.
 - `dead-code` leaves out entry points and framework code, and counts them. `route-map` reads Spring, Express, Fastify, Hono, Koa, NestJS and Next.js on the server, and fetch, axios, ky and API wrappers on the client. `db-relations` reads Prisma schemas and SQL migrations.
-- `read-table` and `query-data` read Markdown tables, by the number of the table or by words of the heading above it. `check-links` counts links to other websites, but does not check them.
+- `read-table` and `query-data` read Markdown tables, by the number of the table or by words of the heading above it. They read the groups, the sums and the order from the question ("sum of crates by harbour, in file order"), or from `by`, `figures` (count, sum, average, lowest, highest) and `sort: "file"`. A word of the question they cannot read is named, never quietly left out.
+- `find-code` searches the folders of `in` that exist, and marks the answer `(partial)` with the ones that do not.
+- When the agent gives inputs such as `find` or `show`, the tool that takes them answers. `compare-json` refuses files that are not JSON, such as images. `check-links` counts links to other websites, but does not check them.
 
 ## Feedback
 
