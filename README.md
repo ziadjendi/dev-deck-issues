@@ -116,7 +116,11 @@ npx dev-deck-mcp setup kotlin
 - `dead-code` leaves out entry points and framework code, and counts them. `route-map` reads Spring, Express, Fastify, Hono, Koa, NestJS and Next.js on the server, and fetch, axios, ky and API wrappers on the client. `db-relations` reads Prisma schemas and SQL migrations.
 - `read-table` and `query-data` read Markdown tables, by the number of the table or by words of the heading above it. They read the groups, the sums and the order from the question ("sum of crates by harbour, in file order"), or from `by`, `figures` (count, sum, average, lowest, highest) and `sort: "file"`. A word of the question they cannot read is named, never quietly left out.
 - `find-code` searches the folders of `in` that exist, and marks the answer `(partial)` with the ones that do not.
-- When the agent gives inputs such as `find` or `show`, the tool that takes them answers. `compare-json` refuses files that are not JSON, such as images. `check-links` counts links to other websites, but does not check them.
+- When the agent gives inputs such as `find` or `show`, the tool that takes them answers. `compare-json` refuses files that are not JSON, such as images, and JSON nested more than 127 levels deep.
+- `check-links` counts links to other websites, but does not check them.
+- `read-table` refuses an Excel file that unpacks too far: one part over 100 MB, all parts over 200 MB together, or a deflated part whose unpacked size is over 1 MB and that expands to more than 200 times its packed size.
+- Read-only Git tools do not run programs named by the settings of a repository, and do not look into the changed files of a submodule. `compare-branches` calls two sides the same when their content is the same, and does not call two worktrees the same when they have untracked files, unless both sides are the same worktree.
+- `run-checks` runs nothing when the check definitions changed after `checks on`, when `only` leads deeper than 256 folders, or while a folder link in the project leads outside it. Then `checks on` is needed again where the definitions changed.
 
 ## Feedback
 

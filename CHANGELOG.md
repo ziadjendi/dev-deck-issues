@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.5 (2026-12-29)
+
+Safer reading of Git repositories, Excel files and JSON, tighter secret redaction, and checks that stay bound to what was allowed. Still a free beta:
+
+- **Read-only Git tools do not run programs from repository settings (#18):** filters, text conversion, external diffs, the file monitor and hooks named by a repository are not started. Submodules are not entered for changed files, and `compare-branches` refuses a worktree snapshot when a checked-out submodule is not named in `.gitmodules` with its path. A file that uses its own merge driver is listed as not checked, instead of as a conflict. A filter whose name is not UTF-8 is switched off on macOS too, and so is a filter that is only in an included file, a conditional include, or the worktree config. An empty filter or merge subsection, such as `[filter ""]`, is refused instead of being used. Two sides are the same when their content is the same, even if the snapshot names differ. Two worktrees are not called the same when they have untracked files, unless both sides are the same worktree.
+- **Secret redaction (#19):** short names such as `DB_PASS`, `PASS` and `MYSQL_PWD` lose their values, and so do more token kinds and the password in `curl -u` or `--user`. Training data and shared records keep no answer about a file that holds secrets, such as `.env`, a key file or `*.tfvars`.
+- **Temporary files and pictures outside the project (#20, #22):** temporary files of `edit-many` and of setup get a name that cannot be guessed, and an existing file or link at that place is never opened or followed. `export-document` gives a picture outside the project the same refusal whether the picture is there or not.
+- **Excel size limits (#21):** `read-table` refuses a workbook that unpacks too far: one part over 100 MB, all parts over 200 MB together, or a deflated part whose unpacked size is over 1 MB and that expands to more than 200 times its packed size. The 200 times guard catches a repetitive workbook that is small on disk and huge when unpacked. Small parts that pack very well, such as styles, are still read.
+- **`compare-json` depth (#25):** a file nested more than 127 levels deep is refused, including each line of JSON Lines, instead of being compared.
+- **`run-checks` stays bound to the allowed definitions (#23):** `checks on` keeps a hash of the check definitions. If those definitions change, or checks were allowed before the hash was kept, `run-checks` runs nothing and asks for `checks on` again. It also runs nothing when `only` leads deeper than 256 folders, or while a folder link in the project leads outside it. `only` inside `node_modules`, `.git` or `.gradle` is refused. `pnpm` and `yarn` get `--` before `only`, as `npm` does. The tool `dev_deck` is no longer marked read-only or idempotent, because `run_checks` can change files.
+- **Release workflows (#24):** publishing checks that the built programs come from the commit being published, and the build writes `SHA256SUMS` of the five programs. The build records where the programs were built when the repository is public. Rust and npm are pinned to the versions used for 0.3.3.
+
 ## 0.3.3 (2026-12-28)
 
 Clearer answers about data, safer tool choice, and cleaner training data. Still a free beta:
